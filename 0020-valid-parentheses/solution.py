@@ -1,20 +1,17 @@
 class Solution:
-    def __init__(self):
-        self.elements = []
-
     def isValid(self, s: str) -> bool:
-        patterns = {
-            ")": "(", 
-            "}": "{", 
-            "]": "["
-        }
+        if len(s) % 2 != 0:
+            return False
+        
+        patterns = {")": "(", "}": "{", "]": "["}
+        stack = []
 
         for char in s:
             if char in patterns:
-                if not self.elements or self.elements[-1] != patterns[char]:
+                if not stack or stack[-1] != patterns[char]:
                     return False
-                self.elements.pop()
+                stack.pop()
             else:
-                self.elements.append(char)
+                stack.append(char)
 
-        return not self.elements
+        return not stack
